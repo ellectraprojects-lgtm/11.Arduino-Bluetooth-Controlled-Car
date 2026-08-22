@@ -1,190 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bluetooth Controlled Car</title>
-<style>
-  :root {
-    --bg: #0d1117;
-    --card-bg: #161b22;
-    --border: #30363d;
-    --text: #e6edf3;
-    --text-dim: #8b949e;
-    --accent: #58a6ff;
-    --accent-glow: rgba(88, 166, 255, 0.15);
-    --green: #3fb950;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    min-height: 100vh;
-    padding: 48px 20px;
-    line-height: 1.5;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  header {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 8px;
-  }
-  .icon {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #58a6ff, #3fb950);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    flex-shrink: 0;
-  }
-  h1 { font-size: 1.6rem; font-weight: 600; }
-  .subtitle {
-    color: var(--text-dim);
-    margin: 6px 0 34px 0;
-    font-size: 0.95rem;
-  }
+  <title>Bluetooth Controlled Car</title>
 
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    color: var(--green);
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 20px;
-    margin-bottom: 32px;
-  }
-  .badge::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-  }
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-  .grid {
-    display: grid;
-    gap: 12px;
-  }
-  a.card {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
-    text-decoration: none;
-    color: var(--text);
-    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  a.card:hover {
-    border-color: var(--accent);
-    transform: translateY(-1px);
-    box-shadow: 0 0 0 1px var(--accent-glow), 0 8px 20px rgba(0,0,0,0.35);
-  }
-  .file-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 8px;
-    background: #0d1117;
-    border: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-  .card-body { flex: 1; min-width: 0; }
-  .card-title { font-weight: 600; font-size: 0.98rem; }
-  .card-desc {
-    color: var(--text-dim);
-    font-size: 0.82rem;
-    margin-top: 2px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .arrow {
-    color: var(--text-dim);
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
 
-  footer {
-    margin-top: 40px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-    color: var(--text-dim);
-    font-size: 0.8rem;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-</style>
+    header {
+      background: #1e293b;
+      padding: 25px;
+      text-align: center;
+      border-bottom: 1px solid #334155;
+    }
+
+    header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: #94a3b8;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 22px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #64748b;
+    }
+
+    .card h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #94a3b8;
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 7px;
+      background: #2563eb;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    .viewer {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .viewer-header {
+      background: #1e293b;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .viewer-header h2 {
+      font-size: 17px;
+    }
+
+    .open-btn {
+      width: auto;
+      padding: 7px 14px;
+      background: #475569;
+    }
+
+    iframe {
+      width: 100%;
+      height: 650px;
+      border: none;
+      background: white;
+    }
+
+    .info {
+      margin-top: 25px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .info h3 {
+      margin-bottom: 12px;
+    }
+
+    .info ul {
+      padding-left: 20px;
+      color: #94a3b8;
+      line-height: 1.8;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 30px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 22px;
+      }
+
+      iframe {
+        height: 500px;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <div class="wrap">
-    <header>
-      <div class="icon">🚗</div>
-      <div>
-        <h1>Bluetooth Controlled Car</h1>
-      </div>
-    </header>
-    <p class="subtitle">Documentation, setup guide, and firmware for the project.</p>
 
-    <span class="badge">2 commits · main branch</span>
+<header>
+  <h1>🚗 Bluetooth Controlled Car</h1>
+  <p>Project Documentation & Source Code</p>
+</header>
 
-    <div class="grid">
-      <a class="card" href="README.md">
-        <div class="file-icon">📖</div>
-        <div class="card-body">
-          <div class="card-title">README.md</div>
-          <div class="card-desc">Project overview and introduction</div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
+<div class="container">
 
-      <a class="card" href="SETUP.md">
-        <div class="file-icon">⚙️</div>
-        <div class="card-body">
-          <div class="card-title">SETUP.md</div>
-          <div class="card-desc">Step-by-step setup instructions</div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
+  <div class="cards">
 
-      <a class="card" href="WIRING.md">
-        <div class="file-icon">🔌</div>
-        <div class="card-body">
-          <div class="card-title">WIRING.md</div>
-          <div class="card-desc">Circuit diagram and wiring guide</div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
-
-      <a class="card" href="code.ino">
-        <div class="file-icon">💾</div>
-        <div class="card-body">
-          <div class="card-title">code.ino</div>
-          <div class="card-desc">Arduino sketch / firmware source</div>
-        </div>
-        <div class="arrow">→</div>
-      </a>
+    <div class="card">
+      <h2>📖 README</h2>
+      <p>Project overview, features, components and working principle.</p>
+      <button onclick="openFile('README.md', 'README.md')">
+        Open README
+      </button>
     </div>
 
-    <footer>
-      <span>ellectraprojects-lgtm / Bluetooth Controlled Car</span>
-    </footer>
+    <div class="card">
+      <h2>⚙️ Setup</h2>
+      <p>Arduino IDE setup, board configuration and library installation.</p>
+      <button onclick="openFile('SETUP.md', 'SETUP.md')">
+        Open SETUP
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>🔌 Wiring</h2>
+      <p>Complete circuit connections and pin configuration.</p>
+      <button onclick="openFile('WIRING.md', 'WIRING.md')">
+        Open WIRING
+      </button>
+    </div>
+
+    <div class="card">
+      <h2>💻 Arduino Code</h2>
+      <p>Open the Arduino source code for the Bluetooth controlled car.</p>
+      <button onclick="openFile('code.ino', 'code.ino')">
+        Open CODE
+      </button>
+    </div>
+
   </div>
+
+  <div class="viewer">
+
+    <div class="viewer-header">
+      <h2 id="fileTitle">Select a document</h2>
+
+      <button
+        class="open-btn"
+        onclick="openCurrentFile()"
+      >
+        Open File
+      </button>
+    </div>
+
+    <iframe id="fileViewer"></iframe>
+
+  </div>
+
+  <div class="info">
+
+    <h3>📁 Project Files</h3>
+
+    <ul>
+      <li>README.md — Project documentation</li>
+      <li>SETUP.md — Initial setup and software installation</li>
+      <li>WIRING.md — Hardware wiring and pin connections</li>
+      <li>code.ino — Arduino source code</li>
+      <li>index.html — Project documentation launcher</li>
+    </ul>
+
+  </div>
+
+</div>
+
+<footer>
+  Bluetooth Controlled Car Project
+</footer>
+
+<script>
+
+  let currentFile = "";
+
+  function openFile(file, title) {
+
+    currentFile = file;
+
+    document.getElementById("fileTitle").textContent = title;
+
+    const viewer = document.getElementById("fileViewer");
+
+    /*
+      Markdown files and Arduino files are opened directly.
+      This works best when the folder is opened using
+      VS Code Live Server.
+    */
+
+    viewer.src = file;
+
+  }
+
+  function openCurrentFile() {
+
+    if (!currentFile) {
+      alert("Please select a file first.");
+      return;
+    }
+
+    window.open(currentFile, "_blank");
+
+  }
+
+</script>
+
 </body>
 </html>
